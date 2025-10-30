@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🌍 AI Multi-Language Translator</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="background"></div>
+
+  <div class="container">
+    <h1>🌐 AI Multi-Language Translator</h1>
+    <p class="subtitle">Translate between English ↔ Hindi, French, Telugu — instantly!</p>
+
+    <form method="POST" action="/">
+      <textarea name="text" placeholder="Type something to translate...">{{ input_text }}</textarea>
+
+      <div class="options">
+        <label for="direction">Select Translation:</label>
+        <select name="direction" id="direction">
+          <option value="en-hi" {% if direction == "en-hi" %}selected{% endif %}>English → Hindi</option>
+          <option value="hi-en" {% if direction == "hi-en" %}selected{% endif %}>Hindi → English</option>
+          <option value="en-fr" {% if direction == "en-fr" %}selected{% endif %}>English → French</option>
+          <option value="fr-en" {% if direction == "fr-en" %}selected{% endif %}>French → English</option>
+          <option value="en-te" {% if direction == "en-te" %}selected{% endif %}>English → Telugu</option>
+          <option value="te-en" {% if direction == "te-en" %}selected{% endif %}>Telugu → English</option>
+        </select>
+      </div>
+
+      <button type="submit" class="translate-btn">⚡ Translate</button>
+    </form>
+
+    {% if result %}
+    <div class="output fade-in">
+      <h3>🪄 Translated Text</h3>
+      <p class="translated-text">{{ result }}</p>
+    </div>
+    {% endif %}
+  </div>
+
+  <footer>
+    <p>🌸 Built by <strong>Bharath</strong> | Powered by Hugging Face API</p>
+  </footer>
+</body>
+</html>
